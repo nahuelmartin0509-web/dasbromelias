@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #17291F;
+  --color-deep: #263D30;
+  --color-gold: #C4A36A;
+  --color-gold-dark: #9d7f4c;
+  --color-sand: #E9E3D7;
+  --color-ivory: #F7F6F1;
+  --color-ink: #333630;
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Manrope", "Inter", system-ui, sans-serif;
+}
+html, body { overflow-x: clip; }html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 500; line-height: 1.08; letter-spacing: -0.01em; }
+img { max-width: 100%; }
+::selection { background: var(--color-gold); color: var(--color-forest); }
+
+.container-x { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 1.25rem; }
+@media (min-width: 768px) { .container-x { padding-inline: 2.5rem; } }
+.section { padding-block: 5rem; }
+@media (min-width: 1024px) { .section { padding-block: 8rem; } }
+
+.eyebrow { font-size: .72rem; letter-spacing: .28em; text-transform: uppercase; font-weight: 600; color: var(--color-gold-dark); }
+.on-dark .eyebrow, .eyebrow.light { color: var(--color-gold); }
+.h-display { font-size: clamp(2.6rem, 7vw, 5.6rem); }
+.h-section { font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 3.25rem; padding: .9rem 2rem; font-size: .76rem; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase; text-align: center;
+  border: 1px solid transparent; cursor: pointer; transition: all .35s ease; text-decoration: none;
+}
+.btn-gold { background: var(--color-gold); color: var(--color-forest); }
+.btn-gold:hover { background: #d4b67e; transform: translateY(-2px); box-shadow: 0 10px 28px -10px rgba(196,163,106,.7); }
+.btn-outline { border-color: rgba(247,246,241,.6); color: var(--color-ivory); background: transparent; }
+.btn-outline:hover { background: var(--color-ivory); color: var(--color-forest); }
+.btn-dark { background: var(--color-forest); color: var(--color-ivory); }
+.btn-dark:hover { background: var(--color-deep); transform: translateY(-2px); }
+.btn-line { border-color: var(--color-forest); color: var(--color-forest); }
+.btn-line:hover { background: var(--color-forest); color: var(--color-ivory); }
+.btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html, body { overflow-x: clip; }
+html { scroll-behavior: auto; }
+  * { animation-duration: .01ms !important; }
+}
+
+.img-zoom { overflow: hidden; }
+.img-zoom img { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.img-zoom:hover img { transform: scale(1.05); }
+
+.field { width: 100%; background: #fff; border: 1px solid #d8d2c4; padding: .9rem 1rem; font: inherit; font-size: 1rem; color: var(--color-ink); transition: border-color .25s, box-shadow .25s; border-radius: 0; }
+.field:focus { border-color: var(--color-gold-dark); box-shadow: 0 0 0 3px rgba(196,163,106,.25); outline: none; }
+.field.invalid { border-color: #b4483a; background: #fdf5f3; }
+.field-error { color: #b4483a; font-size: .8rem; margin-top: .3rem; }
+
+@keyframes pulse-ring { 0% { transform: scale(.8); opacity: .9; } 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fade-up 1s .15s both cubic-bezier(.2,.7,.2,1); }
+.fade-up-2 { animation: fade-up 1s .35s both cubic-bezier(.2,.7,.2,1); }
+.fade-up-3 { animation: fade-up 1s .55s both cubic-bezier(.2,.7,.2,1); }
